@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Senja di Dermaga — Spot the Difference · 4 tema, 4 mode</title>
+<meta name="description" content="Spot the difference 4 tema prosedural (dermaga, pasar malam, hutan kunang, pelabuhan fajar), 12 level, mode Gallery/Harian/Blitz/Mirror, loupe, stempel koleksi.">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(1200px 700px at 50% -10%, #3b2f6e, #171233 65%);
+    color: #f5eedd; min-height: 100vh; padding: 14px 14px 28px;
+  }
+  body.contrast { background: #0a0620; color: #ffffff; }
+  header { max-width: 1280px; margin: 0 auto 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  h1 { font-size: clamp(21px, 3.4vw, 32px); letter-spacing: .2px; }
+  h1 .accent { color: #ffd76e; }
+  .tagline { color: #cfc6ea; font-size: 14px; }
+  body.contrast .tagline { color: #e8e8ff; }
+  main { max-width: 1280px; margin: 0 auto; }
+  #hud {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 14px; padding: 9px 12px; margin-bottom: 8px; font-size: 15px;
+  }
+  #hud b { color: #ffd76e; }
+  .pill { background: rgba(0,0,0,.28); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+  #hud-time.danger { color: #ff8a7a; font-weight: 800; }
+  #hud-streak { color: #ffb347; font-weight: 700; min-width: 34px; }
+  .spacer { flex: 1; }
+  button {
+    font: inherit; cursor: pointer; border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.10); color: inherit; border-radius: 10px;
+    padding: 7px 13px; transition: background .15s, transform .1s;
+  }
+  button:hover:not(:disabled) { background: rgba(255,255,255,.2); }
+  button:active:not(:disabled) { transform: scale(.97); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: #e07a5f; border-color: #e07a5f; color: #fff; font-weight: 700; }
+  #timewrap { height: 7px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+  #timebar { height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, #f6bd60, #e07a5f); transition: width .3s linear; }
+  #stage { position: relative; }
+  #board { display: block; width: 100%; border-radius: 16px; touch-action: none; cursor: crosshair;
+           box-shadow: 0 18px 50px rgba(0,0,0,.45); background: #171233; }
+  #overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(14,9,40,.55); border-radius: 16px; backdrop-filter: blur(2px);
+  }
+  #overlay.hidden { display: none; }
+  .card {
+    background: linear-gradient(160deg, #2e2a72, #1d1848); border: 1px solid rgba(255,215,110,.4);
+    border-radius: 18px; padding: 26px 32px; text-align: center; max-width: 92%;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55); animation: pop .35s cubic-bezier(.2,1.6,.4,1);
+  }
+  @keyframes pop { from { transform: scale(.8); opacity: 0; } }
+  .card h2 { font-size: 27px; margin-bottom: 6px; }
+  .stars { font-size: 40px; color: #ffd76e; letter-spacing: 6px; text-shadow: 0 2px 14px rgba(255,183,94,.6); }
+  .big-score { font-size: 30px; font-weight: 800; color: #ffd76e; margin: 6px 0 2px; }
+  .sub { color: #cfc6ea; font-size: 13.5px; margin-bottom: 16px; }
+  .row { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; }
+  #levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 9px; margin-top: 14px; }
+  .level { text-align: left; padding: 10px 13px; border-radius: 13px; font-weight: 600; }
+  .level small { display: block; font-weight: 400; color: #cfc6ea; margin-top: 3px; }
+  .level.active { border-color: #ffd76e; background: rgba(255,215,110,.14); }
+  .howto { margin-top: 16px; color: #cfc6ea; font-size: 14px; line-height: 1.65; }
+  .howto b { color: #ffd76e; }
+  @media (max-width: 640px) {
+    body { padding: 10px 8px 22px; }
+    #hud { font-size: 13.5px; gap: 6px; }
+    .pill { padding: 3px 9px; }
+    button { padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌅 Senja di Dermaga <span class="accent">— Spot the Difference</span></h1>
+  <span class="tagline">4 tema prosedural — dermaga senja, pasar malam, hutan kunang-kunang, pelabuhan fajar. 12 level, 4 mode!</span>
+</header>
+<main>
+  <div id="hud">
+    <span class="pill">📍 <b id="hud-level">—</b></span>
+    <span class="pill">🔍 <b id="hud-found">0/0</b></span>
+    <span class="pill">⭐ <b id="hud-score">0</b></span>
+    <span id="hud-streak"></span>
+    <span class="pill">⏳ <b id="hud-time">0:00</b></span>
+    <span class="pill" title="Stempel tema terkumpul">🎟️ <b id="hud-stamps">▢▢▢▢</b></span>
+    <span class="pill" title="Skor terbaik mode ini">🏆 <b id="hud-best">0</b></span>
+    <span class="spacer"></span>
+    <button id="btn-hint" title="Petunjuk (−50 poin)">💡 <span id="hud-hints"></span></button>
+    <button id="btn-zoom" title="Perbesar (atau pinch / scroll)">🔎</button>
+    <button id="btn-daily" title="Level harian — adegan yang sama untuk semua hari ini">📅 Harian</button>
+    <button id="btn-blitz" title="Blitz: 60 detik, rantai level, combo berlipat">⚡ Blitz</button>
+    <button id="btn-mirror" title="Mirror: panel kanan dicerminkan">🪞 Mirror</button>
+    <button id="btn-loupe" title="Loupe mengikuti pointer">🔍 Loupe</button>
+    <button id="btn-pause" title="Jeda / lanjut">⏸️ Jeda</button>
+    <button id="btn-contrast" title="Mode kontras tinggi">◐</button>
+    <button id="btn-sound" title="Suara nyala/mati">🔇 Suara mati</button>
+    <button id="btn-restart" title="Ulangi level">↻ Ulangi</button>
+  </div>
+  <div id="timewrap"><div id="timebar"></div></div>
+  <div id="stage">
+    <canvas id="board"></canvas>
+    <div id="overlay" class="hidden"></div>
+  </div>
+  <div id="levels"></div>
+  <p class="howto">
+    <b>Cara main:</b> ketuk titik yang berbeda di panel mana pun — label jenis bedanya muncul
+    (hilang, warna, geser, jumlah, teks…). Ketemu beruntun membangun <b>streak 🔥</b>;
+    ketuk salah kena <b>−5 detik</b>. 💡 petunjuk (−50 poin).
+    <b>4 tema prosedural</b> 🌅🎡✨⚓ di <b>12 level</b> (5→12 beda, total 102) — selesaikan level
+    untuk mengoleksi <b>stempel tema 🎟️</b>. <b>Mode:</b> 🖼️ Gallery · 📅 Harian (seed tanggal,
+    sama untuk semua) · ⚡ <b>Blitz</b> (60 detik, rantai adegan, +2 dtk per ketemu, combo ×4) ·
+    🪞 <b>Mirror</b> (panel kanan dicerminkan). 🔍 <b>Loupe</b> mengikuti pointer, pinch/scroll zoom,
+    ⏸️ jeda kapan saja. Selesai tanpa salah &amp; tanpa hint = ★★★.
+  </p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
